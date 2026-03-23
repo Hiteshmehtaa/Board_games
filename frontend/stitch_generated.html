@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ETHEREAL VAULT - Board Game</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface-container": "#1c2026",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2d3137",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#181c22",
+                        "tertiary": "#ffecad",
+                        "primary-fixed": "#9cf0ff",
+                        "on-tertiary": "#3a3000",
+                        "secondary-fixed-dim": "#d8b9ff",
+                        "inverse-primary": "#006875",
+                        "secondary": "#d8b9ff",
+                        "on-primary": "#00363d",
+                        "secondary-fixed": "#eddcff",
+                        "error": "#ffb4ab",
+                        "outline": "#849396",
+                        "outline-variant": "#3b494c",
+                        "on-tertiary-fixed": "#221b00",
+                        "on-secondary-fixed": "#290055",
+                        "primary-container": "#00e5ff",
+                        "surface": "#10141a",
+                        "surface-container-high": "#262a31",
+                        "on-tertiary-fixed-variant": "#544600",
+                        "surface-variant": "#31353c",
+                        "on-surface-variant": "#bac9cc",
+                        "on-surface": "#dfe2eb",
+                        "tertiary-container": "#f4ce00",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#6200bc",
+                        "on-secondary-container": "#d5b5ff",
+                        "surface-container-lowest": "#0a0e14",
+                        "secondary-container": "#6e06d0",
+                        "primary-fixed-dim": "#00daf3",
+                        "on-tertiary-container": "#695800",
+                        "on-secondary": "#450086",
+                        "surface-tint": "#00daf3",
+                        "inverse-surface": "#dfe2eb",
+                        "on-background": "#dfe2eb",
+                        "tertiary-fixed": "#ffe16d",
+                        "primary": "#c3f5ff",
+                        "surface-dim": "#10141a",
+                        "tertiary-fixed-dim": "#e9c400",
+                        "on-primary-container": "#00626e",
+                        "surface-container-highest": "#31353c",
+                        "surface-bright": "#353940",
+                        "background": "#10141a",
+                        "on-primary-fixed": "#001f24"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            grid-template-rows: repeat(11, 1fr);
+            aspect-ratio: 1 / 1;
+        }
+        .glass-panel {
+            background: rgba(24, 28, 34, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .dice-shadow {
+            filter: drop-shadow(0 32px 32px rgba(195, 245, 255, 0.08));
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary/30 overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full h-16 z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 shadow-2xl shadow-cyan-900/20">
+<div class="flex items-center gap-8">
+<h1 class="text-2xl font-black tracking-tighter text-cyan-100 italic font-headline">ETHEREAL VAULT</h1>
+<nav class="hidden md:flex gap-6 items-center">
+<span class="font-manrope tracking-tight text-sm uppercase font-semibold text-cyan-300 border-b border-cyan-400 pb-1">Room: #8821</span>
+<span class="font-manrope tracking-tight text-sm uppercase font-semibold text-slate-400 hover:text-cyan-100 transition-colors">Status: In Game</span>
+<span class="font-manrope tracking-tight text-sm uppercase font-semibold text-slate-400 hover:text-cyan-100 transition-colors">Round 12/20</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-800/40 rounded-lg transition-all text-cyan-400">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 hover:bg-slate-800/40 rounded-lg transition-all text-cyan-400">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-10 h-10 rounded-full border border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDREzaQ3es9la5pOYHb-A4kASEDdsIyaX14XYf3O6fJtlFE0d_uQKbBFQzm4LR1dr5V90oIaCAabo3ZcpryHbzh7gOhJAaAMpRMfcIxAUVSc88rAE4mUt7WlhzfpcDFcINTD28Z3r86sIAscBhNTY0SMiCpjS7at-xO2LmzW9gVXcmxofM5ABrLF-hbpDCrJcMXqpPgbgi97UjseIeE7vSVdjliBGNEsRlh45LWjGNBrquZOWlyrGpZZb0qgkjNawcaNNRIZgeCTr4"/>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 bg-gradient-to-b from-cyan-500/20 to-transparent h-[1px] w-full"></div>
+</header>
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-16 bottom-0 w-24 z-40 bg-slate-900/80 backdrop-blur-2xl flex flex-col items-center h-full pt-8 pb-4 shadow-[10px_0_30px_rgba(0,0,0,0.5)]">
+<div class="flex flex-col items-center mb-10">
+<div class="w-12 h-12 rounded-xl bg-surface-bright flex items-center justify-center mb-2 shadow-lg">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase text-cyan-200">Grandmaster</span>
+<span class="text-[9px] text-slate-500 uppercase tracking-tighter">Level 42</span>
+</div>
+<div class="w-full space-y-2">
+<a class="flex flex-col items-center justify-center bg-cyan-500/10 text-cyan-300 border-r-2 border-cyan-400 w-full py-4 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase mt-1">Board</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 w-full py-4 opacity-70 hover:opacity-100 hover:bg-cyan-900/20 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 w-full py-4 opacity-70 hover:opacity-100 hover:bg-cyan-900/20 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase mt-1">Social</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 w-full py-4 opacity-70 hover:opacity-100 hover:bg-cyan-900/20 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase mt-1">Vault</span>
+</a>
+</div>
+<div class="mt-auto space-y-4 w-full px-2">
+<button class="w-full text-slate-500 hover:text-cyan-300 py-2 transition-colors">
+<span class="material-symbols-outlined">exit_to_app</span>
+</button>
+</div>
+</aside>
+<main class="ml-24 pt-16 h-screen flex overflow-hidden">
+<!-- Left Panel: Players -->
+<section class="w-80 flex-shrink-0 p-6 flex flex-col gap-6 overflow-y-auto">
+<h2 class="font-headline text-lg font-bold tracking-tight text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Live Players
+            </h2>
+<div class="space-y-4">
+<!-- Active Player -->
+<div class="glass-panel p-4 rounded-xl border border-primary/20 shadow-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full uppercase tracking-widest">Your Turn</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-full border-2 border-primary ring-4 ring-primary/10">
+<img class="w-full h-full object-cover rounded-full" data-alt="Player avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFhRpXIX6XAoBplFRWMCFetO_2eSe5oG3P9_nqrtL-ju8Lw6TT9MPkevlSrQxPkAFDHbp3JbxGlkzE1yFxVGJpn7yT4XjELGeVfZiqHcbDP6fdm3s-t24JG4ktSvl4gIWEM3Y6qZjVEAPgxGKIR9XHVvhxkz8sbnabmXsYXVu6L6LbyDaHFE7mUki-M8Zm96lFe6Q-0oCL2POoKZ0J6wt9vi2zSO25pfOj4tywBm_wAGwkNhMG3PmSF5kb7gvr3xh7syrhUfYW0n4"/>
+</div>
+<div>
+<p class="font-bold text-primary">Aura_Nexus</p>
+<p class="text-[11px] text-slate-400 font-medium">Net Worth: <span class="text-tertiary">Ð 14,250</span></p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-low p-2 rounded-lg text-center">
+<span class="text-[9px] text-slate-500 uppercase block">Properties</span>
+<span class="font-bold text-on-surface">12</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-lg text-center">
+<span class="text-[9px] text-slate-500 uppercase block">Status</span>
+<span class="font-bold text-secondary">Magnate</span>
+</div>
+</div>
+</div>
+<!-- Other Players -->
+<div class="glass-panel p-4 rounded-xl border border-white/5 opacity-80">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full border border-slate-700">
+<img class="w-full h-full object-cover rounded-full" data-alt="Player avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFnLZqBR_DhWFMPKiBQsN-yVq2x3Ar5j45Zgp-vLmfxuK8vMBfmvOLKbmh2bFs7UDAAqR9g5cotSj6Q5iFAl9yDlRXrvs78nKO_FRKkW5Ffuf2iiOc8Lg4_tayWpZUO3FausJC56IBPk7BxJA-t1dmdXPFHPnIw91TDfcgth1cwxGVvgPtige7u6xHmw6qLBNASW0PhnaSi8vsFFIBEiXdh0S3RlGocHImQ-WT_m_ALUjv7DQzzGDbf3jXDXKvTdFlkioQ4rWx0m8"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Vesper_Void</p>
+<p class="text-[11px] text-slate-400">Net Worth: <span class="text-tertiary">Ð 9,800</span></p>
+</div>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl border border-white/5 opacity-80">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full border border-slate-700">
+<img class="w-full h-full object-cover rounded-full" data-alt="Player avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb7WEiG-XkPbIkOangou88wZhmPXu3_b04sADfcpbJJApWrzJPQQWE6Zg8y5ox8pL7GXBBuJ5eC1LoRq1bjVt7fr3B5_0Ty-aySTtgpwZsP-x49KU29X2wwVFEzJRwR11K7mqflabQvQWuLOrxcji73N7j1lE_U9QaNVg5Vo1hPDEUp2c8capR_SzQgXBNQCDlFXt-ykyDX1uxP1ejUdiVsoZVlcFqteY5Qx2jysF_sSnemB3LClteZYCA167Zij4Yhp1oOm0ke_o"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Kodiak_8</p>
+<p class="text-[11px] text-slate-400">Net Worth: <span class="text-tertiary">Ð 11,200</span></p>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-auto w-full py-3 rounded-xl font-headline font-bold text-xs tracking-widest uppercase border border-primary/20 bg-primary/5 text-primary hover:bg-primary/10 transition-all">
+                INVITE FRIENDS
+            </button>
+</section>
+<!-- Main Board Area -->
+<section class="flex-1 flex items-center justify-center p-8 bg-surface-container-low/30 overflow-hidden relative">
+<!-- The Game Board -->
+<div class="board-grid w-full max-w-[800px] bg-slate-800 shadow-2xl relative border-4 border-slate-700 rounded-lg">
+<!-- Center Stage -->
+<div class="col-start-2 col-end-11 row-start-2 row-end-11 bg-surface-container-lowest flex flex-col items-center justify-center relative p-12">
+<div class="dice-shadow flex gap-12 mb-12">
+<!-- Die 1 -->
+<div class="w-20 h-20 bg-white rounded-2xl shadow-inner flex items-center justify-center relative transform rotate-12 transition-transform hover:scale-110">
+<div class="grid grid-cols-3 grid-rows-3 gap-2 w-12 h-12">
+<div class="w-3 h-3 bg-slate-900 rounded-full"></div><div></div><div class="w-3 h-3 bg-slate-900 rounded-full"></div>
+<div></div><div class="w-3 h-3 bg-slate-900 rounded-full"></div><div></div>
+<div class="w-3 h-3 bg-slate-900 rounded-full"></div><div></div><div class="w-3 h-3 bg-slate-900 rounded-full"></div>
+</div>
+</div>
+<!-- Die 2 -->
+<div class="w-20 h-20 bg-white rounded-2xl shadow-inner flex items-center justify-center relative transform -rotate-6 transition-transform hover:scale-110">
+<div class="grid grid-cols-3 grid-rows-3 gap-2 w-12 h-12">
+<div></div><div></div><div class="w-3 h-3 bg-slate-900 rounded-full"></div>
+<div></div><div class="w-3 h-3 bg-slate-900 rounded-full"></div><div></div>
+<div class="w-3 h-3 bg-slate-900 rounded-full"></div><div></div><div></div>
+</div>
+</div>
+</div>
+<div class="text-center">
+<button class="px-10 py-4 bg-gradient-to-br from-secondary to-primary text-on-primary font-headline font-black text-lg tracking-widest rounded-xl shadow-[0_0_40px_rgba(216,185,255,0.3)] hover:scale-105 active:scale-95 transition-all mb-4">
+                            ROLL DICE
+                        </button>
+<p class="text-sm font-label text-slate-500 uppercase tracking-widest">Next Turn in <span class="text-primary font-bold">14s</span></p>
+</div>
+<!-- Tokens on path (Absolute positioning example) -->
+<div class="absolute bottom-4 left-4 w-10 h-10 z-30 transition-all duration-500 ease-in-out transform -translate-x-1/2 -translate-y-1/2">
+<div class="w-full h-full rounded-full border-2 border-primary bg-primary/20 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="Player token 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUGLduh3GA3khYIyZgcwbDL-OJF7xRbUWzyAG773jERM-auuymL4dbiG6Y8eytGvUjGpBaDKCZBMG7ePjRA-mZRmdF-eq7HVyRQmHvyL-jJaHyhCe8BsWn4XKOD6kss4cxiFCQ16K45wOeWPUnId7lGBZWOCoHzi3Wl8tYU3Ju1V5wsYtEF2jo1079aO9vjORHy_j1ZN2UHt-x-ud7Mk63takVPBjS8SLRd8fW6rAmL7kCNDutyX4FHQ8nYay-vX5dk2RcEORIYhE"/>
+</div>
+</div>
+</div>
+<!-- Corners -->
+<!-- Top Left: Detention -->
+<div class="col-start-1 row-start-1 bg-surface-container-high border border-slate-700 flex flex-col items-center justify-center p-2 text-center">
+<span class="material-symbols-outlined text-error text-3xl mb-1">lock_open</span>
+<span class="font-headline font-bold text-[10px] uppercase leading-tight">Detention</span>
+</div>
+<!-- Top Right: Vacation -->
+<div class="col-start-11 row-start-1 bg-surface-container-high border border-slate-700 flex flex-col items-center justify-center p-2 text-center">
+<span class="material-symbols-outlined text-primary text-3xl mb-1">beach_access</span>
+<span class="font-headline font-bold text-[10px] uppercase leading-tight">Vacation</span>
+</div>
+<!-- Bottom Left: Go To Jail -->
+<div class="col-start-1 row-start-11 bg-surface-container-high border border-slate-700 flex flex-col items-center justify-center p-2 text-center">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl mb-1">gavel</span>
+<span class="font-headline font-bold text-[10px] uppercase leading-tight">Go To Jail</span>
+</div>
+<!-- Bottom Right: Start -->
+<div class="col-start-11 row-start-11 bg-surface-container-high border-4 border-primary flex flex-col items-center justify-center p-2 text-center relative">
+<div class="absolute inset-0 bg-primary/10 animate-pulse"></div>
+<span class="material-symbols-outlined text-primary text-4xl mb-1">play_arrow</span>
+<span class="font-headline font-black text-xs uppercase tracking-tighter">Start</span>
+</div>
+<!-- Top Edge Tiles (Vertical) -->
+<div class="col-start-2 col-end-3 row-start-1 border border-slate-700 flex flex-col items-center justify-between p-1 group cursor-pointer hover:bg-slate-700/50">
+<div class="w-full h-4 bg-red-500 rounded-sm shadow-inner"></div>
+<div class="text-center">
+<p class="text-[8px] font-bold text-on-surface leading-none uppercase">Paris</p>
+<p class="text-[8px] text-tertiary mt-1">Ð 2,400</p>
+</div>
+</div>
+<div class="col-start-3 col-end-4 row-start-1 border border-slate-700 flex flex-col items-center justify-between p-1">
+<div class="w-full h-4 bg-red-500 rounded-sm"></div>
+<p class="text-[8px] font-bold uppercase">Rome</p>
+<p class="text-[8px] text-tertiary">Ð 2,200</p>
+</div>
+<div class="col-start-4 col-end-5 row-start-1 border border-slate-700 flex flex-col items-center justify-center p-1 bg-slate-900">
+<span class="material-symbols-outlined text-slate-400 text-sm">question_mark</span>
+</div>
+<div class="col-start-5 col-end-6 row-start-1 border border-slate-700 flex flex-col items-center justify-between p-1">
+<div class="w-full h-4 bg-red-500 rounded-sm"></div>
+<p class="text-[8px] font-bold uppercase">London</p>
+<p class="text-[8px] text-tertiary">Ð 2,000</p>
+</div>
+<!-- Middle top placeholders -->
+<div class="col-start-6 col-end-11 row-start-1 flex">
+<div class="flex-1 border border-slate-700 flex flex-col items-center justify-center p-1"><span class="material-symbols-outlined text-sm text-primary">train</span></div>
+<div class="flex-1 border border-slate-700 flex flex-col items-center justify-between p-1"><div class="w-full h-4 bg-yellow-400 rounded-sm"></div><p class="text-[8px] font-bold uppercase">New York</p></div>
+<div class="flex-1 border border-slate-700 flex flex-col items-center justify-center p-1"><span class="material-symbols-outlined text-sm text-tertiary">account_balance_wallet</span></div>
+<div class="flex-1 border border-slate-700 flex flex-col items-center justify-between p-1"><div class="w-full h-4 bg-yellow-400 rounded-sm"></div><p class="text-[8px] font-bold uppercase">Tokyo</p></div>
+<div class="flex-1 border border-slate-700 flex flex-col items-center justify-between p-1"><div class="w-full h-4 bg-yellow-400 rounded-sm"></div><p class="text-[8px] font-bold uppercase">Beijing</p></div>
+</div>
+<!-- Right Edge Tiles (Horizontal) -->
+<div class="col-start-11 row-start-2 row-end-3 border border-slate-700 flex items-center justify-between p-1">
+<div class="text-right flex-1 pr-1">
+<p class="text-[8px] font-bold uppercase">Berlin</p>
+<p class="text-[8px] text-tertiary">Ð 1,800</p>
+</div>
+<div class="h-full w-4 bg-green-500 rounded-sm"></div>
+</div>
+<!-- ... other tiles implied by grid -->
+<!-- Fill remaining edge cells for visual completeness (Simplified for length) -->
+<div class="col-start-11 row-start-3 row-end-11 bg-slate-800/50 flex flex-col">
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+</div>
+<div class="row-start-2 row-end-11 col-start-1 bg-slate-800/50 flex flex-col">
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+</div>
+<div class="col-start-2 col-end-11 row-start-11 bg-slate-800/50 flex">
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+<div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div><div class="flex-1 border border-slate-700"></div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Chat & Logs -->
+<section class="w-80 flex-shrink-0 flex flex-col bg-surface-container shadow-2xl">
+<div class="p-6 border-b border-white/5">
+<div class="flex gap-4">
+<button class="flex-1 text-xs font-bold font-headline uppercase tracking-widest text-primary border-b-2 border-primary pb-2">Feed</button>
+<button class="flex-1 text-xs font-bold font-headline uppercase tracking-widest text-slate-500 pb-2">Chat</button>
+</div>
+</div>
+<div class="flex-1 p-6 space-y-6 overflow-y-auto">
+<!-- Log Entry -->
+<div class="flex gap-3">
+<div class="mt-1 w-2 h-2 rounded-full bg-secondary"></div>
+<div>
+<p class="text-[11px] text-slate-400 leading-tight">
+<span class="text-on-surface font-bold">Vesper_Void</span> landed on <span class="text-secondary font-bold">Paris</span>.
+                        </p>
+<p class="text-[10px] text-slate-500 mt-1">2m ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary"></div>
+<div>
+<p class="text-[11px] text-slate-400 leading-tight">
+<span class="text-on-surface font-bold">Aura_Nexus</span> purchased <span class="text-primary font-bold">Berlin</span> for <span class="text-tertiary">Ð 1,800</span>.
+                        </p>
+<p class="text-[10px] text-slate-500 mt-1">4m ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="mt-1 w-2 h-2 rounded-full bg-error"></div>
+<div>
+<p class="text-[11px] text-slate-400 leading-tight">
+<span class="text-on-surface font-bold">Kodiak_8</span> was sent to <span class="text-error font-bold">Detention</span> for speeding!
+                        </p>
+<p class="text-[10px] text-slate-500 mt-1">6m ago</p>
+</div>
+</div>
+<!-- Chat Example -->
+<div class="pt-6 border-t border-white/5 mt-auto">
+<div class="bg-surface-container-low rounded-lg p-3 mb-2">
+<p class="text-[11px] text-primary font-bold mb-1">Kodiak_8</p>
+<p class="text-xs text-slate-300">Wait, how did I roll a double 3 times?!</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="text-[11px] text-secondary font-bold mb-1">Vesper_Void</p>
+<p class="text-xs text-slate-300">Absolute legend luck lol</p>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-4 bg-surface-container-high">
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl text-sm py-3 px-4 focus:ring-1 focus:ring-primary/50 placeholder-slate-600" placeholder="Type a message..." type="text"/>
+<button class="absolute right-3 top-2.5 text-primary">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Background Elements for Atmosphere -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/5 rounded-full blur-[150px]"></div>
+</div>
+</body></html>
